@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+header p {
+    margin: 5px;
+}
+
+/* Main container */
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* Cards */
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.card h2 {
+    color: #1d4ed8;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 10px;
+}
+
+/* Input fields */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+/* Error */
+
+#error {
+    color: #dc2626;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* Memory visualization */
+
+.memory {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.block-label {
+    background: #e2e8f0;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.allocated {
+    background: #16a34a;
+    color: white;
+    padding: 12px;
+}
+
+.unused {
+    background: #cbd5e1;
+    color: #334155;
+    padding: 10px;
+}
+
+.free-block {
+    background: #94a3b8;
+    padding: 12px;
+    color: white;
+}
+
+/* Legend */
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.green, .grey {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.green {
+    background: #16a34a;
+}
+
+.grey {
+    background: #cbd5e1;
+    margin-left: 12px;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #eff6ff;
+    text-align: center;
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.stat h3 {
+    color: #2563eb;
+    font-size: 25px;
+}
+
+.stat p {
+    color: #475569;
+    font-size: 14px;
+}
+
+/* Tables */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.not-allocated {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* Comparison */
+
+#comparison {
+    overflow-x: auto;
+}
+
+/* Concepts */
+
+.concept {
+    background: #f8fafc;
+    padding: 15px;
+    border-left: 4px solid #2563eb;
+    margin: 12px 0;
+    border-radius: 5px;
+}
+
+.concept h3 {
+    color: #1d4ed8;
+    margin-bottom: 5px;
+}
+
+/* Footer */
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .buttons button {
+        flex: 1 1 40%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px 5px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}

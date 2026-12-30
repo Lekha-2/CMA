@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contiguous Memory Allocation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>CONTIGUOUS MEMORY ALLOCATION</h1>
+        <p>Operating System Memory Management Simulator</p>
+        <p>First Fit | Best Fit | Worst Fit</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Input Section -->
+        <section class="card">
+            <h2>Memory Configuration</h2>
+
+            <label for="blocks">Memory Block Sizes</label>
+            <input type="text" id="blocks"
+                   value="100, 500, 200, 300, 600">
+
+            <label for="processes">Process Sizes</label>
+            <input type="text" id="processes"
+                   value="212, 417, 112, 426">
+
+            <p class="hint">
+                Enter values separated by commas.
+            </p>
+
+            <div class="buttons">
+                <button onclick="runAllocation('first')">
+                    First Fit
+                </button>
+
+                <button onclick="runAllocation('best')">
+                    Best Fit
+                </button>
+
+                <button onclick="runAllocation('worst')">
+                    Worst Fit
+                </button>
+
+                <button onclick="compareAll()">
+                    Compare All
+                </button>
+            </div>
+
+            <p id="error"></p>
+        </section>
+
+        <!-- Memory Visualization -->
+        <section class="card">
+            <h2>Memory Visualization</h2>
+
+            <div id="memory">
+                Select an allocation technique.
+            </div>
+
+            <div class="legend">
+                <span class="green"></span> Allocated
+                <span class="grey"></span> Unused
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="card">
+            <h2>Allocation Statistics</h2>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h3 id="allocated">0</h3>
+                    <p>Allocated Processes</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="notAllocated">0</h3>
+                    <p>Not Allocated</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="fragmentation">0 KB</h3>
+                    <p>Internal Fragmentation</p>
+                </div>
+
+                <div class="stat">
+                    <h3 id="success">0%</h3>
+                    <p>Success Rate</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Result Table -->
+        <section class="card">
+            <h2>Process Allocation Table</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Size</th>
+                            <th>Block No.</th>
+                            <th>Fragment</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="result"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Comparison -->
+        <section class="card">
+            <h2>Comparison of Allocation Techniques</h2>
+
+            <div id="comparison">
+                Click Compare All to view the results.
+            </div>
+        </section>
+
+        <!-- Explanation -->
+        <section class="card">
+            <h2>About Memory Allocation</h2>
+
+            <div class="concept">
+                <h3>First Fit</h3>
+                <p>
+                    Allocates the first available memory block
+                    that is large enough for the process.
+                </p>
+            </div>
+
+            <div class="concept">
+                <h3>Best Fit</h3>
+                <p>
+                    Allocates the smallest available block
+                    that can accommodate the process.
+                </p>
+            </div>
+
+            <div class="concept">
+                <h3>Worst Fit</h3>
+                <p>
+                    Allocates the largest available memory
+                    block to the process.
+                </p>
+            </div>
+
+            <div class="concept">
+                <h3>Internal Fragmentation</h3>
+                <p>
+                    Unused memory remaining inside an
+                    allocated memory block.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Contiguous Memory Allocation Simulator</p>
+        <p>Operating Systems Mini Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
